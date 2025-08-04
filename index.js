@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import dbConnect from "./utils/dbConn.js";
+import propRouter from "./routes/property.route.js";
 
 dotenv.config();
 
@@ -14,9 +15,8 @@ const server = async () => {
   app.use(express.json());
   app.use(express.urlencoded({ extended: false }));
 
-  app.get("/", (req, res) => {
-    res.status(200).send("Welcome to the Homepage");
-  });
+  app.use("/properties", propRouter)
+  
 
   app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
